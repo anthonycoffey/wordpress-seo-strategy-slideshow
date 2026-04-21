@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI-Driven SEO Strategy — A Proposal</title>
+
+  <!-- Reveal.js 5.2.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+
+  <!-- Fonts: Fraunces (display serif, characterful) + Inter Tight (body) + JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #0f1014;
+      --ink-soft: #1c1e24;
+      --paper: #f5f1e8;
+      --paper-warm: #ebe4d4;
+      --accent: #c8412b;           /* terracotta */
+      --accent-soft: #e8a598;
+      --moss: #3d4a2a;             /* deep olive */
+      --gold: #b8912b;
+      --line: rgba(15, 16, 20, 0.18);
+    }
+
+    .reveal {
+      font-family: 'Inter Tight', -apple-system, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal .slides section {
+      padding: 0 4vw;
+      height: 100%;
+    }
+
+    /* Paper / background */
+    .reveal-viewport {
+      background: var(--paper);
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(200, 65, 43, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(61, 74, 42, 0.04) 0%, transparent 50%);
+    }
+
+    /* Subtle grain overlay for atmosphere */
+    .reveal::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.05 0 0 0 0 0.06 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Typography baseline */
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      margin: 0 0 0.4em 0;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .reveal h1 { font-size: 5.5rem; font-weight: 300; }
+    .reveal h2 { font-size: 3.6rem; font-weight: 400; }
+    .reveal h3 { font-size: 2.4rem; font-weight: 500; }
+    .reveal h4 { font-size: 1.6rem; font-weight: 600; font-family: 'Inter Tight', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+    .reveal p, .reveal li {
+      font-size: 1.35rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+
+    .reveal em {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .reveal strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .reveal code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+    }
+
+    .reveal pre {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1.2rem 1.5rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      box-shadow: 0 8px 24px rgba(15, 16, 20, 0.12);
+      border-left: 3px solid var(--accent);
+    }
+
+    .reveal pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 1em;
+    }
+
+    .reveal a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+
+    /* ============ LAYOUT PRIMITIVES ============ */
+
+    .slide-meta {
+      position: absolute;
+      top: 4vh;
+      left: 4vw;
+      right: 4vw;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0.55;
+    }
+
+    .slide-meta .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 0.6em;
+      vertical-align: middle;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .lede {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--ink);
+      max-width: 26ch;
+      font-variation-settings: "opsz" 144;
+    }
+
+    /* ============ SLIDE-SPECIFIC STYLES ============ */
+
+    /* Cover slide */
+    .cover {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8vh 5vw !important;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 8rem;
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variation-settings: "opsz" 144;
+    }
+
+    .cover-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .cover-bottom .big-number {
+      font-family: 'Fraunces', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-transform: none;
+    }
+
+    /* Section divider slides */
+    .divider {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--ink);
+    }
+
+    .divider .eyebrow { color: var(--accent-soft); }
+    .divider h1 { color: var(--paper); font-size: 6rem; }
+    .divider p { color: rgba(245, 241, 232, 0.7); max-width: 40ch; margin-top: 1.5rem; }
+
+    /* Two-column layout */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .col h4 {
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Stack cards (architecture slide) */
+    .stack-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid var(--accent);
+      position: relative;
+    }
+
+    .stack-card .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .stack-card .name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stack-card .desc {
+      font-size: 1rem;
+      margin-top: 0.3rem;
+      color: var(--ink-soft);
+    }
+
+    /* Big stats */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat .num {
+      font-family: 'Fraunces', serif;
+      font-size: 5rem;
+      font-weight: 300;
+      font-variation-settings: "opsz" 144;
+      line-height: 0.9;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+    }
+
+    .stat .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 0.8rem;
+      display: block;
+      max-width: 18ch;
+      line-height: 1.4;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 1.2rem;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .timeline .phase {
+      position: relative;
+      padding-top: 3rem;
+      padding-right: 1.5rem;
+    }
+
+    .timeline .phase::before {
+      content: '';
+      position: absolute;
+      top: 0.85rem;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: var(--paper);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+    }
+
+    .timeline .phase.active::before {
+      background: var(--accent);
+    }
+
+    .timeline .phase .week {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline .phase h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline .phase p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Option comparison cards */
+    .option-card {
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      padding: 1.8rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .option-card.featured {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .option-card.featured h3,
+    .option-card.featured p,
+    .option-card.featured li {
+      color: var(--paper);
+    }
+
+    .option-card.featured .eyebrow {
+      color: var(--accent-soft);
+    }
+
+    .option-card .option-num {
+      font-family: 'Fraunces', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent);
+      line-height: 0.9;
+      margin-bottom: 0.5rem;
+    }
+
+    .option-card h3 {
+      font-size: 1.6rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .option-card ul {
+      list-style: none;
+      margin: 1rem 0 0 0;
+      padding: 0;
+    }
+
+    .option-card li {
+      font-size: 0.95rem;
+      padding: 0.4rem 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.4;
+    }
+
+    .option-card.featured li {
+      border-color: rgba(245, 241, 232, 0.15);
+    }
+
+    /* Quote / callout */
+    .callout {
+      border-left: 3px solid var(--accent);
+      padding: 1rem 0 1rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem;
+      line-height: 1.35;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* Ordered list fancy */
+    .reveal ol.fancy {
+      counter-reset: item;
+      list-style: none;
+      padding: 0;
+    }
+
+    .reveal ol.fancy li {
+      counter-increment: item;
+      padding: 1rem 0 1rem 3.5rem;
+      position: relative;
+      border-top: 1px solid var(--line);
+      font-size: 1.2rem;
+    }
+
+    .reveal ol.fancy li::before {
+      content: counter(item, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    /* Unordered list subtle */
+    .reveal ul.clean {
+      list-style: none;
+      padding: 0;
+    }
+
+    .reveal ul.clean li {
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      position: relative;
+      font-size: 1.15rem;
+    }
+
+    .reveal ul.clean li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    /* Tag pills */
+    .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag.accent { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+    .tag.moss { background: var(--moss); color: var(--paper); border-color: var(--moss); }
+
+    /* Closing slide */
+    .closing {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--paper);
+    }
+
+    .closing h1 {
+      font-size: 7rem;
+      font-weight: 300;
+      max-width: 16ch;
+    }
+
+    .closing h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Reveal controls & progress bar color overrides */
+    .reveal .controls {
+      color: var(--accent) !important;
+    }
+
+    .reveal .progress {
+      color: var(--accent) !important;
+      background: rgba(15, 16, 20, 0.1);
+    }
+
+    .reveal .progress span {
+      background: var(--accent);
+    }
+
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      opacity: 0.5;
+      right: 4vw;
+      bottom: 4vh;
+    }
+
+    /* Diagram box */
+    .diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 2rem;
+    }
+
+    .diagram .node {
+      padding: 1.2rem;
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .diagram .node .title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .diagram .node.hub {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .diagram .node.hub .title {
+      color: var(--paper);
+    }
+
+    .diagram .arrow {
+      color: var(--accent);
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    /* Fragment polish */
+    .reveal .fragment.fade-up {
+      transform: translate3d(0, 20px, 0);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal .fragment.fade-up.visible {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============ SLIDE 1: COVER ============ -->
+    <section class="cover" data-background-color="#f5f1e8">
+      <div class="cover-top">
+        <div>A Proposal <span class="dot" style="display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;margin:0 0.4em;vertical-align:middle;"></span> Prepared for review</div>
+        <div>No. 01 / 2026</div>
+      </div>
+
+      <div>
+        <div class="eyebrow">SEO × AI × Content Operations</div>
+        <h1 class="cover-title">
+          Let <em>AI</em> run<br>
+          the content <em>engine.</em>
+        </h1>
+      </div>
+
+      <div class="cover-bottom">
+        <div>
+          <div class="big-number">3</div>
+          <div style="margin-top:0.4rem;">Paths forward —<br>one recommendation</div>
+        </div>
+        <div style="text-align:right;">
+          Press →<br>to begin
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2: THE PROBLEM ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>01 <span class="dot"></span> The Situation</div>
+        <div>Why this matters now</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding-top:8vh;">
+        <span class="eyebrow">The situation</span>
+        <h2 style="max-width:18ch;">SEO is now a data problem, not a writing problem.</h2>
+
+        <div class="cols-2" style="margin-top:3rem;">
+          <div class="col">
+            <p>Your site generates thousands of signals every week — impressions, clicks, positions, engagement, conversions — across hundreds of pages.</p>
+            <p>Acting on all of it manually is impossible. Most agencies pick the easy 10%, ignore the rest, and send you a PDF once a month.</p>
+          </div>
+          <div class="col">
+            <div class="callout">
+              The opportunity isn't more content. It's <em>continuously acting</em> on the content you already have.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3: THE IDEA ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>02 <span class="dot"></span> The Proposal</div>
+        <div>What we'd build</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:center;height:100%;padding-top:8vh;">
+        <span class="eyebrow">The proposal</span>
+        <h2 style="max-width:20ch;">An always-on SEO analyst, <em>built from Claude Code.</em></h2>
+
+        <p class="lede" style="margin-top:2rem;max-width:42ch;">
+          We give an AI agent direct, secure access to your WordPress content, your Search Console data, and your Analytics — and put a human in the loop to approve every change.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat">
+            <div class="num">24/7</div>
+            <span class="label">Continuous monitoring of every page on the site</span>
+          </div>
+          <div class="stat">
+            <div class="num">1 wk</div>
+            <span class="label">Initial setup, then ongoing weekly cycles</span>
+          </div>
+          <div class="stat">
+            <div class="num">100%</div>
+            <span class="label">Human approval before any live change is pushed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4: DIVIDER – PART ONE ============ -->
+    <section class="divider">
+      <span class="eyebrow">Part One</span>
+      <h1>The WordPress<br>plan.</h1>
+      <p>What we build in the first 30 days, using the site you already have.</p>
+    </section>
+
+    <!-- ============ SLIDE 5: ARCHITECTURE ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>03 <span class="dot"></span> The Architecture</div>
+        <div>How the pieces connect</div>
+      </div>
+
+      <div style="padding-top:12vh;">
+        <span class="eyebrow">The architecture</span>
+        <h2>Four connections. One agent.</h2>
+        <p class="lede" style="margin-top:1rem;">Claude Code sits at the center and reads from three data sources, then writes back to WordPress.</p>
+
+        <div class="diagram">
+          <div class="node">
+            <span class="title">Search Console</span>
+            Queries, CTR, positions, indexing
+          </div>
+          <div class="arrow">→</div>
+          <div class="node hub">
+            <span class="title">Claude Code</span>
+            The orchestrator
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">
+            <span class="title">WordPress</span>
+            Posts, pages, meta, media
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;max-width:70%;margin-left:auto;margin-right:auto;">
+          <div class="node" style="padding:1rem;background:var(--paper-warm);border:1px solid var(--line);text-align:center;">
+            <span style="font-family:'Fraunces',serif;font-size:1rem;font-weight:500;">Google Analytics 4</span>
+          </div>
+          <div class="node" style="padding:1rem;background:var(--paper-warm);border:1px solid var(--line);text-align:center;">
+            <span style="font-family:'Fraunces',serif;font-size:1rem;font-weight:500;">Git — full audit trail</span>
+          </div>
+        </div>
+
+        <p style="text-align:center;margin-top:2rem;font-size:1rem;color:var(--ink-soft);max-width:60ch;margin-left:auto;margin-right:auto;">Each connection uses the Model Context Protocol (MCP) — the emerging open standard for how AI agents talk to tools.</p>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6: THE MCP ADAPTER ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>04 <span class="dot"></span> The Tech</div>
+        <div>Why this works now</div>
+      </div>
+
+      <div style="padding-top:12vh;">
+        <span class="eyebrow">Why this works now</span>
+        <h2 style="max-width:20ch;">WordPress just officially shipped the AI plumbing.</h2>
+
+        <div class="cols-2" style="margin-top:2.5rem;">
+          <div class="col">
+            <p>In early 2026, WordPress released an official <strong>MCP Adapter</strong> — a plugin that lets AI agents read and write to your site over a secure, authenticated channel.</p>
+            <p>WordPress.com added it too, with OAuth 2.1. This is no longer duct-tape integration. It's a supported, first-class capability.</p>
+          </div>
+          <div class="col">
+            <div style="background:var(--ink);color:var(--paper);padding:1.5rem;border-left:3px solid var(--accent);">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:1rem;">The stack, concretely</div>
+              <ul class="clean" style="margin:0;">
+                <li style="color:var(--paper);font-size:1rem;">MCP Adapter (WordPress core)</li>
+                <li style="color:var(--paper);font-size:1rem;">AI Engine plugin — 30+ content tools</li>
+                <li style="color:var(--paper);font-size:1rem;">Claude Code CLI</li>
+                <li style="color:var(--paper);font-size:1rem;">Google Search Console MCP</li>
+                <li style="color:var(--paper);font-size:1rem;">Google Analytics 4 MCP</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7: THE 30-DAY PLAN ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>05 <span class="dot"></span> The Plan</div>
+        <div>First 30 days</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">The 30-day plan</span>
+        <h2>From install to insights.</h2>
+
+        <div class="timeline">
+          <div class="phase active">
+            <div class="week">Week 1</div>
+            <h4>Connect</h4>
+            <p>Install MCP plugins on your WordPress site. Wire up Search Console and GA4. Set up the project workspace with guardrails.</p>
+          </div>
+          <div class="phase active">
+            <div class="week">Week 2</div>
+            <h4>Audit</h4>
+            <p>Full SEO audit. 90 days of performance data cross-referenced against every page. Technical issues, content gaps, cannibalization.</p>
+          </div>
+          <div class="phase">
+            <div class="week">Week 3</div>
+            <h4>Strategy</h4>
+            <p>A prioritized 90-day plan you approve. Quick wins first: titles, metas, internal linking, intent mismatches.</p>
+          </div>
+          <div class="phase">
+            <div class="week">Week 4</div>
+            <h4>Execute</h4>
+            <p>First batch of changes shipped through review workflow. Every edit logged. Nothing touches production without approval.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 8: GUARDRAILS ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>06 <span class="dot"></span> The Controls</div>
+        <div>Safety first</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">The controls</span>
+        <h2 style="max-width:18ch;">An AI with the keys needs adult supervision.</h2>
+        <p class="lede" style="margin-top:1.5rem;">Every safeguard is set in writing, enforced by code, and visible to you.</p>
+
+        <ol class="fancy" style="margin-top:2rem;max-width:70ch;">
+          <li><strong>Never publishes.</strong> All changes save as drafts until a human reviews them.</li>
+          <li><strong>Never deletes.</strong> Removal suggestions go into a changelog for your call.</li>
+          <li><strong>Originals backed up</strong> before any meta title, description, or content edit.</li>
+          <li><strong>Staging environment first</strong> for anything structural — schema, redirects, bulk edits.</li>
+          <li><strong>Role-scoped access.</strong> Editor permissions, not Administrator. No plugin or theme changes.</li>
+          <li><strong>Every action is a Git commit.</strong> Full audit trail. Any change is reversible in seconds.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 9: ONGOING CADENCE ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>07 <span class="dot"></span> The Cadence</div>
+        <div>Beyond week 4</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">Month 2 and beyond</span>
+        <h2>The weekly and monthly rhythm.</h2>
+
+        <div class="cols-2" style="margin-top:2.5rem;">
+          <div class="col">
+            <div class="stack-card">
+              <span class="label">Every Monday</span>
+              <div class="name">Weekly Pulse</div>
+              <div class="desc">Compare last 7 days vs the previous 7. Flag pages where CTR dropped 20%+ or new queries emerged with real volume.</div>
+            </div>
+            <div class="stack-card">
+              <span class="label">Every Month</span>
+              <div class="name">Content Refresh</div>
+              <div class="desc">Identify pages older than 6 months ranking in positions 5–20. Read the top competitors. Produce refresh briefs.</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stack-card">
+              <span class="label">Every Quarter</span>
+              <div class="name">Strategy Review</div>
+              <div class="desc">Full review of what's worked, what hasn't. Updated 90-day plan based on evidence, not assumptions.</div>
+            </div>
+            <div class="stack-card" style="border-left-color:var(--moss);">
+              <span class="label" style="color:var(--moss);">Always</span>
+              <div class="name">On-demand questions</div>
+              <div class="desc">Ask anything — "why did traffic to /pricing drop last week?" — and get a grounded answer in minutes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 10: DIVIDER – PART TWO ============ -->
+    <section class="divider">
+      <span class="eyebrow">Part Two</span>
+      <h1>The bigger<br>question.</h1>
+      <p>What if we weren't on WordPress at all?</p>
+    </section>
+
+    <!-- ============ SLIDE 11: THE HONEST TAKE ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>08 <span class="dot"></span> The Alternative</div>
+        <div>Beyond WordPress</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">The bigger question</span>
+        <h2 style="max-width:22ch;">Is WordPress still the right home for this?</h2>
+
+        <div class="cols-2" style="margin-top:2.5rem;">
+          <div class="col">
+            <p>WordPress isn't bad for AI-managed content. It's actually one of the <em>better</em> options today — the MCP adapter is real and working.</p>
+            <p>But if we were starting from scratch in 2026, we probably wouldn't build on it. Here's what an AI-native stack looks like — and when it's worth the migration.</p>
+          </div>
+          <div class="col">
+            <div class="callout" style="background:var(--paper-warm);padding:1.5rem;">
+              The question isn't <em>"is WordPress bad?"</em> It's <em>"what would we build if content were software?"</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 12: AI-NATIVE STACK ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>09 <span class="dot"></span> The Stack</div>
+        <div>Content as code</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">The AI-native stack</span>
+        <h2>Content, as code.</h2>
+
+        <div class="cols-2" style="margin-top:2rem;">
+          <div class="col">
+            <div class="stack-card">
+              <span class="label">Content layer</span>
+              <div class="name">Markdown in Git</div>
+              <div class="desc">Or Sanity / Payload if you need structure. Content becomes queryable data, not HTML blobs.</div>
+            </div>
+            <div class="stack-card">
+              <span class="label">Site layer</span>
+              <div class="name">Astro or Next.js</div>
+              <div class="desc">Static-first, edge-delivered. Core Web Vitals are 100 out of the box.</div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="stack-card">
+              <span class="label">Hosting</span>
+              <div class="name">Vercel / Cloudflare</div>
+              <div class="desc">$0–20/month instead of $50–500 for managed WordPress hosting.</div>
+            </div>
+            <div class="stack-card">
+              <span class="label">AI layer</span>
+              <div class="name">Claude Code + GitHub</div>
+              <div class="desc">Every change is a pull request. Review, approve, merge, deploy — in 30 seconds.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 13: WHY THIS IS BETTER ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>10 <span class="dot"></span> The Case</div>
+        <div>What you gain</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">What you gain</span>
+        <h2>Four upgrades you feel immediately.</h2>
+
+        <div class="cols-2" style="margin-top:2.5rem;">
+          <div class="col">
+            <h4 style="color:var(--accent);">Speed</h4>
+            <p>Page load under 500ms globally. SEO's most under-appreciated ranking factor, solved on day one.</p>
+
+            <h4 style="color:var(--accent);margin-top:2rem;">Security</h4>
+            <p>No plugins, no database, no admin panel to compromise. Your "attack surface" is a CDN and a git repo.</p>
+          </div>
+          <div class="col">
+            <h4 style="color:var(--accent);">Auditability</h4>
+            <p>Every word of every page lives in Git. You can answer "what did the pricing page say in March?" in two seconds.</p>
+
+            <h4 style="color:var(--accent);margin-top:2rem;">AI-nativeness</h4>
+            <p>The AI doesn't have to navigate a CMS abstraction. It writes files. It opens PRs. It speaks the developer's native language.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 14: THE TRADEOFFS ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>11 <span class="dot"></span> The Tradeoffs</div>
+        <div>What it costs</div>
+      </div>
+
+      <div style="padding-top:10vh;">
+        <span class="eyebrow">What it costs</span>
+        <h2>Nothing is free. Here's the honest list.</h2>
+
+        <div style="margin-top:2rem;">
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem 1.5rem;align-items:baseline;border-top:1px solid var(--line);padding-top:1rem;">
+
+            <div style="font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.4rem;">Migration</div>
+            <div><strong>2–8 weeks of work</strong>, depending on site size and complexity. Redirects have to be mapped carefully to preserve SEO equity.</div>
+
+            <div style="font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.4rem;">Editor UX</div>
+            <div><strong>No visual editor</strong> unless we add Sanity Studio or TinaCMS on top. If your team writes in WordPress, they'll need to adjust.</div>
+
+            <div style="font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.4rem;">Plugins</div>
+            <div><strong>Replacement SaaS needed</strong> for forms, memberships, e-commerce. Sometimes cheaper, sometimes not.</div>
+
+            <div style="font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.4rem;">Timing</div>
+            <div><strong>WordPress is catching up fast.</strong> In 12 months, the gap may narrow enough that migration isn't worth it.</div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 15: DIVIDER – THE RECOMMENDATION ============ -->
+    <section class="divider">
+      <span class="eyebrow">Part Three</span>
+      <h1>Three paths.<br>One recommended.</h1>
+      <p>Presented from lowest risk to highest ceiling.</p>
+    </section>
+
+    <!-- ============ SLIDE 16: THE THREE OPTIONS ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>12 <span class="dot"></span> The Choice</div>
+        <div>Three paths</div>
+      </div>
+
+      <div style="padding-top:8vh;">
+        <span class="eyebrow">The choice</span>
+        <h2 style="margin-bottom:2rem;">Pick your starting point.</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:1.5rem;margin-top:2rem;">
+
+          <div class="option-card featured">
+            <div class="option-num">01</div>
+            <div style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--accent);color:var(--paper);padding:0.25rem 0.6rem;margin-bottom:1rem;">Recommended</div>
+            <h3>Stay & add AI ops</h3>
+            <p style="font-size:1rem;">Keep WordPress. Bolt on Claude Code as the ongoing SEO engine. Start next week.</p>
+            <ul>
+              <li>1 week setup</li>
+              <li>Lowest risk</li>
+              <li>Immediate wins</li>
+              <li>No disruption</li>
+            </ul>
+          </div>
+
+          <div class="option-card">
+            <div class="option-num">02</div>
+            <div style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);padding:0.25rem 0.6rem;margin-bottom:1rem;">Middle path</div>
+            <h3>Go headless</h3>
+            <p style="font-size:1rem;">WordPress stays as the content database. A modern frontend serves from the edge.</p>
+            <ul>
+              <li>4–6 weeks</li>
+              <li>Moderate risk</li>
+              <li>Big speed gains</li>
+              <li>Editor UX preserved</li>
+            </ul>
+          </div>
+
+          <div class="option-card">
+            <div class="option-num">03</div>
+            <div style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);padding:0.25rem 0.6rem;margin-bottom:1rem;">Long game</div>
+            <h3>Replatform</h3>
+            <p style="font-size:1rem;">Full migration to an AI-native stack. Highest ceiling, highest upfront cost.</p>
+            <ul>
+              <li>2–3 months</li>
+              <li>Higher risk</li>
+              <li>Highest ceiling</li>
+              <li>Editor retraining</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <p style="margin-top:2rem;font-size:1rem;text-align:center;color:var(--ink-soft);max-width:70ch;margin-left:auto;margin-right:auto;">Our honest take: start with <strong>01</strong>. Prove the value over 3–6 months. Revisit <strong>03</strong> only if WordPress becomes a bottleneck.</p>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 17: WHY NOT ALL THREE? ============ -->
+    <section data-background-color="#f5f1e8">
+      <div class="slide-meta">
+        <div>13 <span class="dot"></span> The Logic</div>
+        <div>Why start small</div>
+      </div>
+
+      <div style="padding-top:12vh;">
+        <span class="eyebrow">Why this order</span>
+        <h2 style="max-width:20ch;">Replatforming before proving value is the wrong trade.</h2>
+
+        <div class="cols-2" style="margin-top:3rem;">
+          <div class="col">
+            <p>Option 01 gives you most of the upside of AI-managed content in a week, with none of the migration risk.</p>
+            <p>If after six months you're still hitting WordPress-specific walls — plugin conflicts, security headaches, performance ceilings — <em>then</em> we have real evidence to justify the bigger move.</p>
+          </div>
+          <div class="col">
+            <div class="callout">
+              Earn the replatform by shipping the ops layer first.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 18: CLOSING / NEXT STEPS ============ -->
+    <section class="closing">
+      <span class="eyebrow">Next steps</span>
+      <h1>Shall we <em>start</em>?</h1>
+
+      <div style="margin-top:3rem;display:grid;grid-template-columns:repeat(3, 1fr);gap:2rem;max-width:85%;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">Week 1</div>
+          <p style="font-size:1.05rem;">Kickoff call. Access setup. MCP adapter installed on staging.</p>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">Week 2</div>
+          <p style="font-size:1.05rem;">First audit delivered. Initial strategy for your review.</p>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">Week 3</div>
+          <p style="font-size:1.05rem;">First batch of approved changes live. Cadence begins.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;font-family:'Fraunces',serif;font-style:italic;font-size:1.8rem;color:var(--accent);">
+        Ready when you are.
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    controls: true,
+    progress: true,
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    width: 1400,
+    height: 900,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2.0
+  });
+</script>
+
+</body>
+</html>
